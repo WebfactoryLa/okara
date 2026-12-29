@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1e3d8">
+<title>Invitación de boda</title>
+<meta name="description" content="Nos casamos. Abre la invitación.">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-locked">
+
+<div id="defs"></div>
+
+<main class="page">
+
+  <!-- 1 · Portada: puertas de papel sobre la ilustración -->
+  <section class="stage" id="stage" aria-label="Portada">
+    <div class="scene" id="scene"></div>
+    <div class="scene-dim"></div>
+    <div class="hero-text" id="heroText"></div>
+    <div class="doors" id="doors" role="button" tabindex="0" aria-label="Abrir la invitación">
+      <span class="door door--l"><span class="door-face"><span class="sheet"></span><span class="door-shade"></span></span><span class="door-edge"></span></span>
+      <span class="door door--r"><span class="door-face"><span class="sheet"></span><span class="door-shade"></span></span><span class="door-edge"></span></span>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span>Desliza</span><i></i></div>
+  </section>
+
+  <!-- 2 · Cuenta regresiva -->
+  <section class="sec sec--sage" id="countdown">
+    <div class="hedge hedge--top" data-art="hedge"></div>
+    <h2 class="eyebrow" data-reveal>La cuenta regresiva</h2>
+    <div class="art" data-art="countdown" data-reveal="unfold"></div>
+  </section>
+
+  <div class="lace" data-art="lace"></div>
+
+  <!-- 3 · Ventana para raspar -->
+  <section class="sec sec--peach sec--lattice" id="scratch">
+    <div class="arch" data-reveal="unfold">
+      <div class="arch-garland" data-art="garland"></div>
+      <div class="arch-frame">
+        <div class="arch-window">
+          <img id="photo" alt="Foto de la pareja" draggable="false">
+          <canvas id="scratchCanvas" aria-label="Raspa para descubrir la foto"></canvas>
+        </div>
+      </div>
+    </div>
+    <p class="caption" id="scratchCaption" data-reveal></p>
+  </section>
+
+  <div class="lace" data-art="lace"></div>
+
+  <!-- 4 · Nuestra historia -->
+  <section class="sec sec--blush" id="story">
+    <h2 class="eyebrow" data-reveal>Nuestra historia</h2>
+    <div class="art" data-art="stairs" data-reveal="unfold"></div>
+    <div class="story-card" id="storyCard" data-reveal></div>
+  </section>
+
+  <!-- 5 · Itinerario -->
+  <section class="sec sec--cream sec--lattice" id="schedule">
+    <h2 class="eyebrow" data-reveal>El día</h2>
+    <ol class="schedule" id="scheduleList"></ol>
+  </section>
+
+  <div class="lace" data-art="lace"></div>
+
+  <!-- 6 · El lugar -->
+  <section class="sec sec--blush" id="venue">
+    <h2 class="eyebrow" data-reveal>El lugar</h2>
+    <div class="art art--venue" data-art="venue" data-reveal="develop"></div>
+    <p class="body-text" id="venueText" data-reveal></p>
+    <p class="center" data-reveal><a class="link" id="mapLink" target="_blank" rel="noopener">Ver mapa</a></p>
+  </section>
+
+  <div class="lace" data-art="lace"></div>
+
+  <!-- 7 · Cómo llegar -->
+  <section class="sec sec--sage" id="travel">
+    <h2 class="eyebrow" data-reveal>Cómo llegar</h2>
+    <p class="body-text" id="travelIntro" data-reveal></p>
+    <div class="art" data-art="signpost" data-reveal="signs"></div>
+    <div class="travel-list" id="travelList"></div>
+  </section>
+
+  <!-- 8 · Dónde hospedarse -->
+  <section class="sec sec--peach sec--lattice" id="stay">
+    <div class="hedge hedge--top" data-art="hedge"></div>
+    <h2 class="eyebrow" data-reveal>Dónde hospedarse</h2>
+    <div class="art" data-art="tower" data-reveal="unfold"></div>
+    <div class="stay-list" id="stayList"></div>
+  </section>
+
+  <div class="lace" data-art="lace"></div>
+
+  <!-- 9 · Confirmación -->
+  <section class="sec sec--blush sec--last" id="rsvp">
+    <h2 class="eyebrow" data-reveal>Confirma tu asistencia</h2>
+    <p class="body-text" id="rsvpText" data-reveal></p>
+    <p class="center" data-reveal><a class="button" id="rsvpLink" target="_blank" rel="noopener">Confirmar</a></p>
+    <div class="art art--monogram" data-art="monogram" data-reveal></div>
+  </section>
+
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
