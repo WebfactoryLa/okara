@@ -3,112 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f1e3d8">
+<meta name="theme-color" content="#f4e6de">
 <title>Invitación de boda</title>
-<meta name="claude:search" content="Invitación de boda digital con estética de papelería. Se toca la portada para abrir dos puertas de papel y luego se desliza por la cuenta regresiva, una ventana para raspar, la historia de la pareja, el lugar, cómo llegar, hospedaje y confirmación. Tonos crema, rosa y salvia con rosas en relieve. También: wedding invitation, save the date, tarjeta de casamiento.">
-<meta name="description" content="Nos casamos. Abre la invitación.">
-<link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="claude:search" content="Invitación de boda digital con estética de papelería realista. Se toca la portada para abrir dos puertas de papel troquelado sobre una acuarela, y luego se desliza por la cuenta regresiva, una ventana para raspar, la historia de la pareja, el lugar, cómo llegar, hospedaje y un sobre lacrado para confirmar. Tonos rosa empolvado, durazno y salvia. También: wedding invitation, save the date, tarjeta de casamiento.">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="is-locked">
+<body class="cerrada">
+<main class="pagina">
 
-<div id="defs"></div>
-
-<main class="page">
-
-  <!-- 1 · Portada: puertas de papel sobre la ilustración -->
-  <section class="stage" id="stage" aria-label="Portada">
-    <div class="scene" id="scene"></div>
-    <div class="scene-dim"></div>
-    <div class="hero-text" id="heroText"></div>
-    <div class="doors" id="doors" role="button" tabindex="0" aria-label="Abrir la invitación">
-      <span class="door door--l"><span class="door-face"><span class="sheet"></span><span class="door-shade"></span></span><span class="door-edge"></span></span>
-      <span class="door door--r"><span class="door-face"><span class="sheet"></span><span class="door-shade"></span></span><span class="door-edge"></span></span>
+  <!-- 1 · Portada -->
+  <section class="portada" id="portada">
+    <div class="escena" id="escena">
+      <img class="escena-img" src="assets/img/escena.webp" width="1170" height="2072" alt="Casona con jardín de rosas" fetchpriority="high">
+      <div class="pareja" id="pareja"><i class="pareja-sombra"></i><img src="assets/img/pareja.webp" width="300" height="455" alt="Los novios caminando hacia la casona"></div>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span>Desliza</span><i></i></div>
+    <div class="penumbra" id="penumbra"></div>
+    <div class="rayo" id="rayo"></div>
+    <div class="nombres" id="nombres"></div>
+    <div class="puertas" id="puertas" role="button" tabindex="0" aria-label="Abrir la invitación">
+      <div class="puerta izq"><canvas></canvas><canvas class="tono"></canvas><i class="canto"></i></div>
+      <div class="puerta der"><canvas></canvas><canvas class="tono"></canvas><i class="canto"></i></div>
+      <div class="portada-texto" id="portadaTexto"></div>
+    </div>
   </section>
 
   <!-- 2 · Cuenta regresiva -->
-  <section class="sec sec--sage" id="countdown">
-    <div class="hedge hedge--top" data-art="hedge"></div>
-    <h2 class="eyebrow" data-reveal>La cuenta regresiva</h2>
-    <div class="art" data-art="countdown" data-reveal="unfold"></div>
+  <section class="hoja salvia" id="cuenta">
+    <div class="seto" data-ver><img src="assets/img/seto.webp" width="1300" height="251" alt=""></div>
+    <img class="relieve" src="assets/img/relieve-sage.webp" width="900" height="1800" alt="" loading="lazy">
+    <h2 data-ver="tinta">La cuenta regresiva</h2>
+    <div class="corona" data-ver>
+      <img class="corona-flores" src="assets/img/corona.webp" width="1000" height="1000" alt="">
+      <img class="corona-disco" src="assets/img/corona-disco.webp" width="1000" height="1000" alt="">
+      <div class="corona-texto" id="coronaTexto"></div>
+      <div class="medallas" id="medallas" role="timer"></div>
+    </div>
   </section>
 
-  <div class="lace" data-art="lace"></div>
+  <div class="cinta"><i></i></div>
 
   <!-- 3 · Ventana para raspar -->
-  <section class="sec sec--peach sec--lattice" id="scratch">
-    <div class="arch" data-reveal="unfold">
-      <div class="arch-garland" data-art="garland"></div>
-      <div class="arch-frame">
-        <div class="arch-window">
-          <img id="photo" alt="Foto de la pareja" draggable="false">
-          <canvas id="scratchCanvas" aria-label="Raspa para descubrir la foto"></canvas>
-        </div>
+  <section class="hoja durazno tiras" id="raspar">
+    <div class="pop" data-ver>
+      <div class="arco pop-hoja" id="arco">
+        <div class="ventana"><img id="foto" alt="La pareja" draggable="false"><canvas id="lamina" aria-label="Raspa para descubrir la foto"></canvas></div>
+        <img class="arco-papel" src="assets/img/arco.webp" width="1000" height="1505" alt="">
+        <i class="arco-brillo"></i>
+        <p class="arco-texto" id="arcoTexto"></p>
+        <canvas class="virutas" id="virutas"></canvas>
       </div>
     </div>
-    <p class="caption" id="scratchCaption" data-reveal></p>
+    <p class="pie" id="rasparPie"></p>
   </section>
 
-  <div class="lace" data-art="lace"></div>
+  <div class="cinta"><i></i></div>
 
-  <!-- 4 · Nuestra historia -->
-  <section class="sec sec--blush" id="story">
-    <h2 class="eyebrow" data-reveal>Nuestra historia</h2>
-    <div class="art" data-art="stairs" data-reveal="unfold"></div>
-    <div class="story-card" id="storyCard" data-reveal></div>
+  <!-- 4 · Historia -->
+  <section class="hoja rosa" id="historia">
+    <h2 data-ver="tinta">Nuestra historia</h2>
+    <div class="pop" data-ver>
+      <div class="escalera pop-hoja"><img src="assets/img/escalera.webp" width="1100" height="1467" alt="" loading="lazy"><div id="escalones"></div></div>
+    </div>
+    <div class="tarjeta" id="tarjeta" data-ver="papel" aria-live="polite"><div></div></div>
   </section>
 
-  <!-- 5 · Itinerario -->
-  <section class="sec sec--cream sec--lattice" id="schedule">
-    <h2 class="eyebrow" data-reveal>El día</h2>
-    <ol class="schedule" id="scheduleList"></ol>
+  <!-- 5 · El día -->
+  <section class="hoja crema tiras" id="dia">
+    <img class="ramo arriba" data-ver="brote" src="assets/img/ramo.webp" width="700" height="242" alt="" loading="lazy">
+    <h2 data-ver="tinta">El día</h2>
+    <ol id="programa"></ol>
   </section>
 
-  <div class="lace" data-art="lace"></div>
+  <div class="cinta"><i></i></div>
 
   <!-- 6 · El lugar -->
-  <section class="sec sec--blush" id="venue">
-    <h2 class="eyebrow" data-reveal>El lugar</h2>
-    <div class="art art--venue" data-art="venue" data-reveal="develop"></div>
-    <p class="body-text" id="venueText" data-reveal></p>
-    <p class="center" data-reveal><a class="link" id="mapLink" target="_blank" rel="noopener">Ver mapa</a></p>
+  <section class="hoja rosa lugar" id="lugar">
+    <img class="relieve corto" src="assets/img/relieve-blush.webp" width="900" height="1227" alt="" loading="lazy">
+    <h2 data-ver="tinta">El lugar</h2>
+    <div class="cuadro" id="cuadro">
+      <canvas id="acuarela" role="img"></canvas>
+      <img class="cuadro-marco" src="assets/img/marco.webp" width="1100" height="1056" alt="" loading="lazy">
+      <img class="cuadro-rosal" id="rosal" src="assets/img/rosal.webp" width="1100" height="1500" alt="" loading="lazy">
+      <div class="cuadro-texto" id="lugarNombre"></div>
+    </div>
+    <p class="cuerpo" id="lugarTexto" data-ver="tinta"></p>
+    <p class="centro" data-ver="tinta"><a class="enlace" id="mapa" target="_blank" rel="noopener">Ver mapa</a></p>
   </section>
 
-  <div class="lace" data-art="lace"></div>
+  <div class="cinta"><i></i></div>
 
   <!-- 7 · Cómo llegar -->
-  <section class="sec sec--sage" id="travel">
-    <h2 class="eyebrow" data-reveal>Cómo llegar</h2>
-    <p class="body-text" id="travelIntro" data-reveal></p>
-    <div class="art" data-art="signpost" data-reveal="signs"></div>
-    <div class="travel-list" id="travelList"></div>
+  <section class="hoja salvia" id="llegar">
+    <img class="relieve" src="assets/img/relieve-sage.webp" width="900" height="1800" alt="" loading="lazy">
+    <h2 data-ver="tinta">Cómo llegar</h2>
+    <p class="cuerpo" id="llegarIntro" data-ver="tinta"></p>
+    <div class="cartel" id="cartel" data-ver><div id="letreros"></div><img class="poste" src="assets/img/poste.webp" width="560" height="1323" alt="" loading="lazy"></div>
+    <div class="lista" id="llegarLista"></div>
   </section>
 
-  <!-- 8 · Dónde hospedarse -->
-  <section class="sec sec--peach sec--lattice" id="stay">
-    <div class="hedge hedge--top" data-art="hedge"></div>
-    <h2 class="eyebrow" data-reveal>Dónde hospedarse</h2>
-    <div class="art" data-art="tower" data-reveal="unfold"></div>
-    <div class="stay-list" id="stayList"></div>
+  <!-- 8 · Hospedaje -->
+  <section class="hoja durazno tiras" id="hospedaje">
+    <div class="seto" data-ver><img src="assets/img/seto.webp" width="1300" height="251" alt="" loading="lazy"></div>
+    <h2 data-ver="tinta">Dónde hospedarse</h2>
+    <div class="pop" data-ver><div class="torre pop-hoja"><img src="assets/img/torre.webp" width="820" height="1294" alt="" loading="lazy"><p id="torreTexto"></p></div></div>
+    <div class="lista grande" id="hospedajeLista"></div>
   </section>
 
-  <div class="lace" data-art="lace"></div>
+  <div class="cinta"><i></i></div>
 
   <!-- 9 · Confirmación -->
-  <section class="sec sec--blush sec--last" id="rsvp">
-    <h2 class="eyebrow" data-reveal>Confirma tu asistencia</h2>
-    <p class="body-text" id="rsvpText" data-reveal></p>
-    <p class="center" data-reveal><a class="button" id="rsvpLink" target="_blank" rel="noopener">Confirmar</a></p>
-    <div class="art art--monogram" data-art="monogram" data-reveal></div>
+  <section class="hoja rosa final" id="confirmar">
+    <img class="relieve corto" src="assets/img/relieve-blush.webp" width="900" height="1227" alt="" loading="lazy">
+    <h2 data-ver="tinta">Confirma tu asistencia</h2>
+    <div class="sobre" id="sobre" data-ver="papel">
+      <div class="sobre-fondo"></div>
+      <div class="sobre-carta"><p id="confirmarTexto"></p><a class="boton" id="confirmarLink" target="_blank" rel="noopener" tabindex="-1">Confirmar</a></div>
+      <div class="sobre-lados"><i></i></div>
+      <div class="sobre-frente"><i></i></div>
+      <button class="sobre-solapa" id="solapa" type="button" aria-label="Abrir el sobre"><span class="cara"><i></i></span><span class="dorso"><i></i></span><img src="assets/img/lacre.webp" width="360" height="364" alt=""></button>
+    </div>
+    <p class="toca" id="toca">Toca el lacre</p>
+    <img class="ramo abajo" data-ver="brote" src="assets/img/ramo.webp" width="700" height="242" alt="" loading="lazy">
+    <p class="firma" id="firma" data-ver="tinta"></p>
   </section>
-
 </main>
-
+<button class="musica" id="musica" type="button" hidden aria-pressed="false" aria-label="Música">♪</button>
 <script src="js/config.js"></script>
-<script src="js/art.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

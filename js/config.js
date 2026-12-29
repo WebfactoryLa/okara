@@ -16,10 +16,14 @@ window.INVITE = {
     map: 'https://www.google.com/maps/search/?api=1&query=San+Bernardino+Paraguay'
   },
 
-  // Foto que aparece al raspar la ventana (reemplazar por una foto real)
-  photo: 'assets/foto-pareja.svg',
-  scratchHint: 'Raspa la ventana para vernos',
-  scratchDone: 'Entre los jazmines, el verano antes de la boda.',
+  // Foto que aparece al raspar la ventana (reemplazar por una foto real de la pareja)
+  photo: 'assets/img/pareja-foto.webp',
+  scratchHint: 'Raspa la ventana',
+  scratchDone: 'Aquí estamos',
+  photoCaption: 'Entre los jazmines, el verano antes de la boda.',
+
+  // Opcional: ruta a una canción (por ejemplo 'assets/musica.mp3'). Vacío = sin música
+  music: '',
 
   story: [
     { year: '2020', text: 'Nos conocimos en una sobremesa que no queríamos que terminara.' },
@@ -41,7 +45,7 @@ window.INVITE = {
     { sign: ['Traslados', 'de boda'], title: 'Traslados de boda', text: 'Salen buses desde el centro de Asunción a las 16:00 y llevan a todos de regreso al terminar la fiesta.' }
   ],
 
-  stayIntro: ['Reservamos', 'habitaciones en dos', 'lugares cerca', 'de la quinta'],
+  stayIntro: ['Reservamos', 'lugar en dos', 'hoteles cerca', 'de la quinta'],
   stay: [
     { name: 'Hotel del Lago', text: 'A cinco minutos de la quinta. Menciona la boda al reservar.' },
     { name: 'Posada Las Glicinas', text: 'Pequeña y tranquila, con desayuno en el jardín.' }
